@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router';
+import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router';
 import { fetchManifest, type Manifest } from './lib/content';
 import { getTheme, setTheme, type Theme } from './lib/state';
 import TabList from './components/TabList';
+import UpdateToast from './components/UpdateToast';
 import Home from './pages/Home';
 import Tab from './pages/Tab';
+import Review from './pages/Review';
+import Search from './pages/Search';
 
 function Shell({ manifest }: { manifest: Manifest }) {
   const [drawer, setDrawer] = useState(false);
@@ -39,6 +42,9 @@ function Shell({ manifest }: { manifest: Manifest }) {
         <Link to="/" className="brand">
           {manifest.title}
         </Link>
+        <Link to="/search" className="btn3d icon-btn" aria-label="Search">
+          ⌕
+        </Link>
         <button type="button" className="btn3d icon-btn" onClick={toggleTheme} aria-label="Toggle theme">
           {theme === 'light' ? '☾' : '☀'}
         </button>
@@ -50,6 +56,17 @@ function Shell({ manifest }: { manifest: Manifest }) {
         <Link to="/" className="brand sidebar-brand">
           {manifest.title}
         </Link>
+        <nav className="app-nav" aria-label="App">
+          <NavLink to="/" end className={({ isActive }) => 'tab-item' + (isActive ? ' active' : '')}>
+            ⌂ Home
+          </NavLink>
+          <NavLink to="/review" className={({ isActive }) => 'tab-item' + (isActive ? ' active' : '')}>
+            ★ Review
+          </NavLink>
+          <NavLink to="/search" className={({ isActive }) => 'tab-item' + (isActive ? ' active' : '')}>
+            ⌕ Search
+          </NavLink>
+        </nav>
         <TabList tabs={manifest.tabs} onNavigate={() => setDrawer(false)} />
         <button type="button" className="btn3d theme-btn" onClick={toggleTheme}>
           {theme === 'light' ? '☾ Dark mode' : '☀ Light mode'}
@@ -60,8 +77,11 @@ function Shell({ manifest }: { manifest: Manifest }) {
         <Routes>
           <Route path="/" element={<Home manifest={manifest} />} />
           <Route path="/t/:slug" element={<Tab manifest={manifest} />} />
+          <Route path="/review" element={<Review manifest={manifest} />} />
+          <Route path="/search" element={<Search manifest={manifest} />} />
         </Routes>
       </main>
+      <UpdateToast />
     </div>
   );
 }

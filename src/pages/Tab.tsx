@@ -14,6 +14,7 @@ export default function Tab({ manifest }: { manifest: Manifest }) {
   const [md, setMd] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [scrollTarget, setScrollTarget] = useState<ScrollTarget | null>(null);
+  const [recall, setRecall] = useState(false);
 
   const [prevTab, setPrevTab] = useState(tab);
   if (prevTab !== tab) {
@@ -89,8 +90,19 @@ export default function Tab({ manifest }: { manifest: Manifest }) {
 
   return (
     <article className="tab-page">
+      <div className="tab-toolbar">
+        <button
+          type="button"
+          className={'btn3d toolbar-btn' + (recall ? ' primary' : '')}
+          aria-pressed={recall}
+          onClick={() => setRecall((r) => !r)}
+        >
+          {recall ? '▾ Recall mode on' : '▸ Recall mode'}
+        </button>
+        <span className="toolbar-hint">{recall ? 'Tap a question to reveal the answer' : ''}</span>
+      </div>
       <Suspense fallback={<p className="page-msg">Loading…</p>}>
-        {md !== null && <Reader markdown={md} scrollTarget={scrollTarget} />}
+        {md !== null && <Reader markdown={md} slug={tab.slug} recall={recall} scrollTarget={scrollTarget} />}
       </Suspense>
     </article>
   );

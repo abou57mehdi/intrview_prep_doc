@@ -1,29 +1,11 @@
 import { createElement, useEffect, useMemo, useState } from 'react';
-import Markdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import rehypeHighlight from 'rehype-highlight';
 import { splitSections, type Section } from '../lib/markdown';
 import { getReviews, setReview, type ReviewLevel } from '../lib/state';
+import Md from './Md';
 
 export interface ScrollTarget {
   hash?: string;
   y?: number;
-}
-
-const mdComponents = {
-  a: ({ href, children }: { href?: string; children?: React.ReactNode }) => (
-    <a href={href} target="_blank" rel="noreferrer">
-      {children}
-    </a>
-  ),
-};
-
-function Body({ children }: { children: string }) {
-  return (
-    <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]} components={mdComponents}>
-      {children}
-    </Markdown>
-  );
 }
 
 const RATE_BUTTONS: { level: ReviewLevel; label: string; title: string }[] = [
@@ -50,7 +32,7 @@ function SectionBlock({
   if (section.heading === null) {
     return (
       <div className="md-intro">
-        <Body>{section.body}</Body>
+        <Md>{section.body}</Md>
       </div>
     );
   }
@@ -101,7 +83,7 @@ function SectionBlock({
       </div>
       {open && (
         <div className="q-body">
-          <Body>{section.body}</Body>
+          <Md>{section.body}</Md>
         </div>
       )}
     </section>

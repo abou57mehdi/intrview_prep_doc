@@ -883,3 +883,63 @@ button {
   padding: 4px 14px;
   font-size: 0.9rem;
 }
+
+/* ---------- quiz page ---------- */
+
+.quiz-page {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.quiz-card {
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--bg);
+  padding: 22px;
+}
+
+.quiz-meta {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.quiz-tab {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--gray);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 1px 8px;
+}
+
+.quiz-question {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin: 0 0 20px;
+}
+
+.quiz-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.quiz-answer {
+  border-top: 2px solid var(--line);
+  padding-top: 8px;
+  margin-bottom: 20px;
+}
+
+.quiz-rate {
+  border-top: 2px dashed var(--line);
+  padding-top: 16px;
+}
+
+.quiz-rate-label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 12px;
+}

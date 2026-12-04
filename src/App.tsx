@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router';
 import { fetchManifest, type Manifest } from './lib/content';
 import { getTheme, setTheme, type Theme } from './lib/state';
@@ -8,6 +8,8 @@ import Home from './pages/Home';
 import Tab from './pages/Tab';
 import Review from './pages/Review';
 import Search from './pages/Search';
+
+const Quiz = lazy(() => import('./pages/Quiz'));
 
 function Shell({ manifest }: { manifest: Manifest }) {
   const [drawer, setDrawer] = useState(false);
@@ -63,6 +65,9 @@ function Shell({ manifest }: { manifest: Manifest }) {
           <NavLink to="/review" className={({ isActive }) => 'tab-item' + (isActive ? ' active' : '')}>
             ★ Review
           </NavLink>
+          <NavLink to="/quiz" className={({ isActive }) => 'tab-item' + (isActive ? ' active' : '')}>
+            ? Quiz me
+          </NavLink>
           <NavLink to="/search" className={({ isActive }) => 'tab-item' + (isActive ? ' active' : '')}>
             ⌕ Search
           </NavLink>
@@ -78,6 +83,14 @@ function Shell({ manifest }: { manifest: Manifest }) {
           <Route path="/" element={<Home manifest={manifest} />} />
           <Route path="/t/:slug" element={<Tab manifest={manifest} />} />
           <Route path="/review" element={<Review manifest={manifest} />} />
+          <Route
+            path="/quiz"
+            element={
+              <Suspense fallback={<p className="page-msg">Loading…</p>}>
+                <Quiz manifest={manifest} />
+              </Suspense>
+            }
+          />
           <Route path="/search" element={<Search manifest={manifest} />} />
         </Routes>
       </main>

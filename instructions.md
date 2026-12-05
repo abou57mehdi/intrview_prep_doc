@@ -101,6 +101,8 @@ Generated files in `public/content` and `public/img` ARE committed (that is how 
 - Google Cloud project: `docssz`. Service account: `docs-sync@docssz.iam.gserviceaccount.com` (Viewer on the Doc).
 - Uses Docs API `documents.get` with `includeTabsContent=true`; converts headings, bold/italic, links, lists (nested + numbered), tables, monospace paragraphs (-> fenced code), inline images (downloaded + hashed).
 - Skips empty tabs; removes stale `.md` and unused hashed images.
+- Also merges local extra tabs from `content-extra/*.md` (committed to the repo, not managed by the Doc; e.g. the generated `leetcode.md`). Tab title = first `# ` heading in the file. These are never deleted by the cleanup step.
+- A GitHub Action (`.github/workflows/sync.yml`) runs the sync daily and on demand, committing changes — requires the `GOOGLE_SA_JSON` repo secret.
 - If conversion output looks wrong for some tab, fix the converter in `sync.mjs`, not the app.
 
 ## Conventions

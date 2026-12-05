@@ -253,6 +253,25 @@ async function main() {
     console.log(`+ ${title.padEnd(26)} -> ${slug}.md (${Buffer.byteLength(md)} B)`);
   }
 
+  // merge local extra tabs (committed to the repo, not managed by the Doc)
+  const EXTRA = "content-extra";
+  try {
+    for (const f of (await readdir(EXTRA)).sort()) {
+      if (!f.endsWith(".md")) continue;
+      const md = await readFile(`${EXTRA}/${f}`, "utf8");
+      const base = f.slice(0, -3);
+      let slug = slugify(base, base);
+      if (slugs.has(slug)) slug += "-local";
+      slugs.add(slug);
+      const title = md.match(/^#\s+(.+)$/m)?.[1].trim() || base;
+      await writeFile(`${OUT}/${slug}.md`, md);
+      manifestTabs.push({ id: `local:${f}`, slug, title, file: `${slug}.md`, hash: sha(md, 8), bytes: Buffer.byteLength(md) });
+      console.log(`+ ${title.padEnd(26)} -> ${slug}.md (local)`);
+    }
+  } catch (e) {
+    if (e.code !== "ENOENT") throw e;
+  }
+
   const manifest = {
     title: doc.title,
     version: sha(manifestTabs.map((t) => t.id + t.hash).join("|"), 8),

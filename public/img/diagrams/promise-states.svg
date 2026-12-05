@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="760" height="230" fill="#fff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect x="60" y="90" width="150" height="50" rx="10" fill="#fff" stroke="#111" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="135" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#111">pending</text>
+  <rect x="400" y="25" width="150" height="50" rx="10" fill="#111"/>
+  <text x="475" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">fulfilled</text>
+  <rect x="400" y="155" width="150" height="50" rx="10" fill="#fff" stroke="#111" stroke-width="2.5"/>
+  <text x="475" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#111">rejected</text>
+  <line x1="210" y1="105" x2="398" y2="60" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="290" y="68" font-size="12" font-weight="600" fill="#111">resolve(value)</text>
+  <line x1="210" y1="125" x2="398" y2="172" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="290" y="172" font-size="12" font-weight="600" fill="#111">reject(error)</text>
+  <rect x="610" y="30" width="110" height="40" rx="8" fill="#fff" stroke="#111" stroke-width="2.5"/>
+  <text x="665" y="55" text-anchor="middle" font-size="13" font-weight="600" fill="#111">.then(…)</text>
+  <line x1="550" y1="50" x2="608" y2="50" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="610" y="160" width="110" height="40" rx="8" fill="#fff" stroke="#111" stroke-width="2.5"/>
+  <text x="665" y="185" text-anchor="middle" font-size="13" font-weight="600" fill="#111">.catch(…)</text>
+  <line x1="550" y1="180" x2="608" y2="180" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="380" y="222" text-anchor="middle" font-size="12" fill="#555">A promise settles exactly once. .finally() runs either way. Handlers run as microtasks.</text>
+</svg>

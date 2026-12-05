@@ -1,6 +1,6 @@
 {
   "title": "leetqoodee",
-  "version": "f183142c",
+  "version": "09bd540b",
   "tabs": [
     {
       "id": "t.0",
@@ -81,6 +81,14 @@
       "file": "angular.md",
       "hash": "4fc64269",
       "bytes": 1122
+    },
+    {
+      "id": "local:angular.md",
+      "slug": "angular-local",
+      "title": "Angular",
+      "file": "angular-local.md",
+      "hash": "8640df23",
+      "bytes": 15234
     },
     {
       "id": "local:leetcode.md",

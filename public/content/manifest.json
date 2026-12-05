@@ -1,6 +1,6 @@
 {
   "title": "leetqoodee",
-  "version": "5352fffd",
+  "version": "b1ea4118",
   "tabs": [
     {
       "id": "t.0",
@@ -87,8 +87,8 @@
       "slug": "leetcode",
       "title": "LeetCode",
       "file": "leetcode.md",
-      "hash": "28bbb538",
-      "bytes": 10585
+      "hash": "c545daee",
+      "bytes": 28045
     }
   ]
 }

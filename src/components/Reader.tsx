@@ -20,6 +20,7 @@ function SectionBlock({
   revealed,
   onToggleReveal,
   level,
+  depth,
   onRate,
 }: {
   section: Section;
@@ -27,6 +28,7 @@ function SectionBlock({
   revealed: boolean;
   onToggleReveal: () => void;
   level: ReviewLevel | undefined;
+  depth: number;
   onRate: (headingId: string, title: string, level: ReviewLevel) => void;
 }) {
   if (section.heading === null) {
@@ -38,9 +40,10 @@ function SectionBlock({
   }
 
   const open = !recall || revealed;
+  const depthClass = depth > 0 ? ` q-d${Math.min(depth, 2)}` : '';
 
   return (
-    <section className={'q-section' + (recall ? ' recall' : '') + (open ? ' open' : '')}>
+    <section className={'q-section' + (recall ? ' recall' : '') + (open ? ' open' : '') + depthClass}>
       <div className="q-head">
         {createElement(
           `h${Math.min(section.level, 6)}`,
@@ -101,7 +104,11 @@ export default function Reader({
   recall: boolean;
   scrollTarget: ScrollTarget | null;
 }) {
-  const sections = useMemo(() => splitSections(markdown), [markdown]);
+  const { sections, minLevel } = useMemo(() => {
+    const s = splitSections(markdown);
+    const levels = s.filter((x) => x.heading !== null).map((x) => x.level);
+    return { sections: s, minLevel: levels.length ? Math.min(...levels) : 1 };
+  }, [markdown]);
   const [levels, setLevels] = useState<Record<string, ReviewLevel>>({});
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set());
 
@@ -165,6 +172,7 @@ export default function Reader({
             revealed
             onToggleReveal={() => {}}
             level={undefined}
+            depth={0}
             onRate={() => {}}
           />
         ) : (
@@ -175,6 +183,7 @@ export default function Reader({
             revealed={revealed.has(s.id)}
             onToggleReveal={() => toggleReveal(s.id)}
             level={levels[s.id]}
+            depth={s.level - minLevel}
             onRate={rate}
           />
         ),

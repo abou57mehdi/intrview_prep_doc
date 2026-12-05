@@ -943,3 +943,33 @@ button {
   font-weight: 700;
   margin-bottom: 12px;
 }
+
+/* nested sections: deeper headings render indented under their parent
+   (e.g. problems inside a pattern in the LeetCode tab). Depth is relative
+   to the tab's own minimum heading level, so flat tabs are unaffected. */
+
+.q-section.q-d1,
+.q-section.q-d2 {
+  border-left: 3px solid var(--line);
+  padding-left: 22px;
+  margin-left: 4px;
+}
+
+.q-section.recall.q-d1,
+.q-section.recall.q-d2 {
+  border-left: none;
+  padding-left: 18px;
+  margin-left: 28px;
+}
+
+@media (max-width: 640px) {
+  .q-section.q-d1,
+  .q-section.q-d2 {
+    padding-left: 14px;
+  }
+
+  .q-section.recall.q-d1,
+  .q-section.recall.q-d2 {
+    margin-left: 14px;
+  }
+}

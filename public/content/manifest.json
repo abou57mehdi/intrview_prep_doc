@@ -1,6 +1,6 @@
 {
   "title": "leetqoodee",
-  "version": "b1ea4118",
+  "version": "f183142c",
   "tabs": [
     {
       "id": "t.0",
@@ -89,6 +89,14 @@
       "file": "leetcode.md",
       "hash": "c545daee",
       "bytes": 28045
+    },
+    {
+      "id": "local:observability.md",
+      "slug": "observability",
+      "title": "Observability Lab — E-commerce",
+      "file": "observability.md",
+      "hash": "3e8cf7e8",
+      "bytes": 12233
     }
   ]
 }

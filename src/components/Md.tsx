@@ -9,6 +9,11 @@ const components = {
       {children}
     </a>
   ),
+  table: ({ children }: { children?: ReactNode }) => (
+    <div className="table-wrap">
+      <table>{children}</table>
+    </div>
+  ),
 };
 
 export default function Md({ children }: { children: string }) {

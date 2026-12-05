@@ -457,9 +457,21 @@ button {
 .md table {
   border-collapse: collapse;
   width: 100%;
+  font-size: 0.95rem;
+}
+
+/* tables scroll horizontally inside their frame instead of overflowing */
+.md .table-wrap {
+  overflow-x: auto;
   margin: 1.1em 0;
   border: 2px solid var(--line);
-  font-size: 0.95rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.md .table-wrap table {
+  margin: 0;
+  min-width: 100%;
 }
 
 .md th,

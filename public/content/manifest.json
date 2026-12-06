@@ -1,6 +1,6 @@
 {
   "title": "leetqoodee",
-  "version": "09bd540b",
+  "version": "d1d95af9",
   "tabs": [
     {
       "id": "t.0",
@@ -89,6 +89,14 @@
       "file": "angular-local.md",
       "hash": "8640df23",
       "bytes": 15234
+    },
+    {
+      "id": "local:java-deep.md",
+      "slug": "java-deep",
+      "title": "Java Deep Dive",
+      "file": "java-deep.md",
+      "hash": "669517f9",
+      "bytes": 15206
     },
     {
       "id": "local:leetcode.md",

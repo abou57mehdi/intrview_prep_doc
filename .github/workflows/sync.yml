@@ -2,8 +2,8 @@ name: Sync Google Doc
 
 on:
   schedule:
-    # Every day at 05:17 UTC (06:17 in Morocco) — content is fresh by morning.
-    - cron: '17 5 * * *'
+    # Every 3 days at 05:17 UTC (06:17 in Morocco).
+    - cron: '17 5 */3 * *'
   workflow_dispatch: # manual trigger from the Actions tab
 
 permissions:
@@ -13,14 +13,24 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - run: npm ci
+
+      - name: Check GOOGLE_SA_JSON secret
+        run: |
+          if [ -z "${GOOGLE_SA_JSON}" ]; then
+            echo "::error::Secret GOOGLE_SA_JSON is missing or empty."
+            echo "Add it: GitHub repo → Settings → Secrets and variables → Actions → New repository secret."
+            echo "Name: GOOGLE_SA_JSON  Value: full contents of secrets/sa.json"
+            exit 1
+          fi
+          node -e "JSON.parse(process.env.GOOGLE_SA_JSON); console.log('GOOGLE_SA_JSON is valid JSON')"
 
       - name: Sync Google Doc
         env:

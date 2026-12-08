@@ -18,7 +18,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-          cache: npm
+      # No npm cache: a poisoned setup-node cache caused 'npm ci' lock
+      # validation failures; cold install of this lock takes ~50s.
 
       - run: npm ci
 

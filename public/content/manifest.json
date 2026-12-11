@@ -1,6 +1,6 @@
 {
   "title": "leetqoodee",
-  "version": "d1d95af9",
+  "version": "296ae3c8",
   "tabs": [
     {
       "id": "t.0",
@@ -89,6 +89,14 @@
       "file": "angular-local.md",
       "hash": "8640df23",
       "bytes": 15234
+    },
+    {
+      "id": "local:dotnet.md",
+      "slug": "dotnet",
+      "title": ".NET",
+      "file": "dotnet.md",
+      "hash": "c44e1fcb",
+      "bytes": 14204
     },
     {
       "id": "local:java-deep.md",

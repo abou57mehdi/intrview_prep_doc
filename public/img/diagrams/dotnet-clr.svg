@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="760" height="220" fill="#fff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect x="20" y="60" width="140" height="70" rx="10" fill="#fff" stroke="#111" stroke-width="2.5"/>
+  <text x="90" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#111">C# source</text>
+  <text x="90" y="110" text-anchor="middle" font-size="11" fill="#555">.cs files</text>
+  <line x1="160" y1="95" x2="188" y2="95" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="192" y="60" width="150" height="70" rx="10" fill="#111"/>
+  <text x="267" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Roslyn compiler</text>
+  <text x="267" y="106" text-anchor="middle" font-size="11" fill="#ddd">compile time</text>
+  <line x1="342" y1="95" x2="370" y2="95" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="374" y="60" width="120" height="70" rx="10" fill="#fff" stroke="#111" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="434" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#111">IL + metadata</text>
+  <text x="434" y="106" text-anchor="middle" font-size="11" fill="#555">.dll / .exe</text>
+  <line x1="494" y1="95" x2="522" y2="95" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="526" y="30" width="214" height="130" rx="10" fill="#fff" stroke="#111" stroke-width="3"/>
+  <text x="633" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#111">CLR — runtime</text>
+  <rect x="540" y="66" width="186" height="26" rx="6" fill="#111"/>
+  <text x="633" y="84" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">JIT → native machine code</text>
+  <text x="633" y="112" text-anchor="middle" font-size="11" fill="#555">+ Garbage Collector</text>
+  <text x="633" y="130" text-anchor="middle" font-size="11" fill="#555">+ type safety &amp; exceptions</text>
+  <text x="633" y="148" text-anchor="middle" font-size="11" fill="#555">+ security (CAS-free)</text>
+  <line x1="633" y1="160" x2="633" y2="184" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="633" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#111">CPU</text>
+  <text x="20" y="180" font-size="12" fill="#555">One language → one IL → the CLR JITs it per platform. That's why .NET code runs on</text>
+  <text x="20" y="200" font-size="12" fill="#555">Windows, Linux and containers from the same build.</text>
+</svg>

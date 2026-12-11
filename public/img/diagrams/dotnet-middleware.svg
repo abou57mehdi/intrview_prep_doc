@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="760" height="300" fill="#fff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect x="20" y="60" width="110" height="52" rx="10" fill="#fff" stroke="#111" stroke-width="2.5"/>
+  <text x="75" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111">HTTP</text>
+  <text x="75" y="100" text-anchor="middle" font-size="11" fill="#555">request in</text>
+  <line x1="130" y1="86" x2="158" y2="86" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="162" y="60" width="150" height="52" rx="10" fill="#111"/>
+  <text x="237" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Exception</text>
+  <text x="237" y="99" text-anchor="middle" font-size="11" fill="#ddd">handler — FIRST</text>
+  <line x1="312" y1="86" x2="340" y2="86" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="344" y="60" width="130" height="52" rx="10" fill="#fff" stroke="#111" stroke-width="2.5"/>
+  <text x="409" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111">Routing</text>
+  <text x="409" y="99" text-anchor="middle" font-size="11" fill="#555">URL → endpoint</text>
+  <line x1="474" y1="86" x2="502" y2="86" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="506" y="60" width="110" height="52" rx="10" fill="#fff" stroke="#111" stroke-width="2.5"/>
+  <text x="561" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111">Auth</text>
+  <text x="561" y="99" text-anchor="middle" font-size="11" fill="#555">JWT check</text>
+  <line x1="616" y1="86" x2="644" y2="86" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="648" y="60" width="100" height="52" rx="10" fill="#111"/>
+  <text x="698" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Endpoint</text>
+  <text x="698" y="100" text-anchor="middle" font-size="11" fill="#ddd">controller</text>
+  <line x1="698" y1="112" x2="698" y2="140" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="710" y="130" font-size="11" fill="#555">response flows</text>
+  <text x="710" y="145" font-size="11" fill="#555">back UP</text>
+  <rect x="162" y="160" width="586" height="50" rx="10" fill="#fff" stroke="#111" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="180" y="182" font-size="12.5" font-weight="700" fill="#111">Order is everything</text>
+  <text x="180" y="200" font-size="11.5" fill="#555">each middleware sees the request on the way IN, and the response on the way OUT — register exception handling before anything that can throw</text>
+  <rect x="20" y="230" width="728" height="52" rx="10" fill="#fff" stroke="#111" stroke-width="2.5"/>
+  <text x="40" y="252" font-size="12" font-weight="700" fill="#111">app.UseExceptionHandler(...);   app.UseRouting();   app.UseAuthentication();   app.UseAuthorization();   app.MapControllers();</text>
+  <text x="40" y="272" font-size="11.5" fill="#555">app.Run() — the pipeline you build in Program.cs is this exact order</text>
+</svg>

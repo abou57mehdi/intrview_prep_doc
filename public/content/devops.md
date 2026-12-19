@@ -64,7 +64,7 @@
 
 13. Explain the difference between service mesh (Istio/Linkerd) and an ingress controller.
 
-14. How do containers communicate inside Kubernetes?
+14. How d containers communicate inside Kubernetes?
 
 15. What’s the difference between ReplicaSet, Deployment and StatefulSet?
 

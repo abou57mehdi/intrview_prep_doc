@@ -28,6 +28,8 @@ jobs:
       - run: npm ci --legacy-peer-deps
 
       - name: Check GOOGLE_SA_JSON secret
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
         run: |
           if [ -z "${GOOGLE_SA_JSON}" ]; then
             echo "::error::Secret GOOGLE_SA_JSON is missing or empty."

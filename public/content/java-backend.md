@@ -10,6 +10,8 @@ Even if we don't use the new language features, Java 17 gives us JVM performance
 
 For backend applications, these improvements can reduce memory usage and improve performance without necessarily changing the application code.
 
+![](/img/3067dd42d4.png)
+
 **3. Advantages of Java 17 over Java 8**
 
 Java 17 gives us a more modern language, improved JVM performance, newer garbage collectors, better container support, security improvements, and LTS support. For backend systems, those runtime improvements are valuable even if we don't immediately adopt all the newer language features
